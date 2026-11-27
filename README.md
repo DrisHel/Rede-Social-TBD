@@ -132,6 +132,12 @@ Ou executar o JAR gerado:
 java -jar target/rede-social-academica-1.0.0.jar
 ```
 
+Executar os testes unitários, sem precisar iniciar os bancos:
+
+```bash
+mvn test
+```
+
 O Maven baixa os drivers oficiais do Neo4j e Cassandra e suas dependências na primeira compilação. O projeto não inclui os diretórios `target` ou caches na entrega.
 
 ## 6. Como testar as seis funcionalidades
@@ -166,9 +172,9 @@ A consulta de quantidade usa `COUNT(*)` restrito à partição do estudante. É 
 
 ### Integração
 
-Na opção 4, a aplicação busca a lista de amigos no Neo4j e consulta a partição de publicações de cada amigo no Cassandra. Só então combina e ordena os resultados em memória para exibição. As publicações continuam persistidas e recuperadas do Cassandra; não existe cópia local substituindo o banco.
+Na opção 5, a aplicação busca a lista de amigos no Neo4j e consulta a partição de publicações de cada amigo no Cassandra. Só então combina e ordena os resultados em memória para exibição. As publicações continuam persistidas e recuperadas do Cassandra; não existe cópia local substituindo o banco.
 
-Na opção 5, nome e quantidade de amigos vêm do Neo4j, enquanto quantidade e publicação mais recente vêm do Cassandra.
+Na opção 6, nome e quantidade de amigos vêm do Neo4j, enquanto quantidade e publicação mais recente vêm do Cassandra.
 
 ## 8. Encerrar os bancos
 
